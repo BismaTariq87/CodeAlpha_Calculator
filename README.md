@@ -27,4 +27,5 @@ No installations or dependencies are required. This is a pure Vanilla web applic
 
 Bisma Tariq
 Frontend Development Intern | CodeAlpha
+
 Student ID: CA/DF1/224973
