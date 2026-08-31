@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO and Application Title -->
+    <title>Modern Scientific Calculator</title>
+
+    <!-- External Stylesheets and Fonts -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main Application Wrapper: Aligns calculator and history panel side-by-side -->
+    <div class="main-wrapper">
+        <!-- Calculator Interface Container -->
+        <div class="calculator-container">
+	    <!-- UI Toggle for History Sidebar -->
+            <button id="history-toggle" class="history-btn" title="Toggle History">📜 History</button>
+
+	    <!-- Active Output Display -->
+            <!-- Display Screen -->
+            <div class="display-screen">
+                <div id="previous-operand" class="previous-operand"></div>
+                <div id="current-operand" class="current-operand">0</div>
+            </div>
+
+            <!-- Keypad Matrix: Utilizes a strict 4-column CSS Grid layout -->
+            <div class="keypad">
+                <!-- Row 1: Primary Scientific & State Actions -->
+                <button class="btn scientific" data-scientific="sqrt">√</button>
+                <button class="btn scientific" data-scientific="pow">xʸ</button>
+                <button class="btn action" data-action="clear">AC</button>
+                <button class="btn action" data-action="delete">DEL</button>
+
+                <!-- Row 2: Trigonometric & Logarithmic Functions -->
+                <button class="btn scientific" data-scientific="sin">sin</button>
+                <button class="btn scientific" data-scientific="cos">cos</button>
+                <button class="btn scientific" data-scientific="tan">tan</button>
+                <button class="btn scientific" data-scientific="log">log</button>
+
+                <!-- Row 3: Numbers 7, 8, 9 & Divide -->
+                <button class="btn number" data-number="7">7</button>
+                <button class="btn number" data-number="8">8</button>
+                <button class="btn number" data-number="9">9</button>
+                <button class="btn operator" data-operator="÷">÷</button>
+
+                <!-- Row 4: Numbers 4, 5, 6 & Multiply -->
+                <button class="btn number" data-number="4">4</button>
+                <button class="btn number" data-number="5">5</button>
+                <button class="btn number" data-number="6">6</button>
+                <button class="btn operator" data-operator="×">×</button>
+
+                <!-- Row 5: Numbers 1, 2, 3 & Minus -->
+                <button class="btn number" data-number="1">1</button>
+                <button class="btn number" data-number="2">2</button>
+                <button class="btn number" data-number="3">3</button>
+                <button class="btn operator" data-operator="-">−</</button>
+
+                <!-- Row 6: Zero, Dot, Plus & Equals -->
+                <button class="btn number zero" data-number="0">0</button>
+                <button class="btn number" data-number=".">.</button>
+                <button class="btn operator" data-operator="+">+</button>
+
+		<!-- Evaluation Execution -->
+                <button class="btn equals" data-action="equals">=</button>
+            </div>
+        </div>
+
+        <!-- Separate History Sidebar Panel -->
+        <div id="history-panel" class="history-panel hidden">
+            <div class="history-header">
+                <h3>Calculation History</h3>
+                <div class="history-actions">
+		    <!-- History Management Controls -->
+                    <button id="clear-history" class="clear-hist-btn">Clear</button>
+                    <button id="close-history" class="close-hist-btn">✕</button>
+                </div>
+            </div>
+
+	    <!-- Dynamic History Entry Injection Target -->
+            <div id="history-list" class="history-list">
+                <p class="no-history">No history yet</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic Initialization -->
+    <script src="script.js"></script>
+</body>
+</html>

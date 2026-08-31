@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Base Resets & Typography
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+}
+
+.main-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* ==========================================================================
+   Calculator Core Layout & Glassmorphism Theme
+   ========================================================================== */
+.calculator-container {
+    position: relative;
+    width: 360px;
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    padding: 24px;
+}
+
+.history-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+    margin-bottom: 12px;
+}
+.history-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* --- Display Screen --- */
+.display-screen {
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    text-align: right;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.previous-operand {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    min-height: 18px;
+    word-break: break-all;
+}
+
+.current-operand {
+    color: #f8fafc;
+    font-size: 1.8rem;
+    font-weight: 500;
+    word-break: break-all;
+}
+
+/* ==========================================================================
+   Keypad Grid & Button States
+   ========================================================================== */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Base Button Characteristics */
+.btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 0;
+    font-size: 1rem;
+    color: #f1f5f9;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    user-select: none;
+}
+
+/* Interaction States */
+.btn:hover { 
+	background: rgba(255, 255, 255, 0.12); 
+	transform: translateY(-1px); 
+}
+.btn:active { 
+	transform: translateY(0); 
+}
+
+/* Functional Coloring Modifiers */
+.btn.action { 
+	background: rgba(239, 68, 68, 0.15); 
+	color: #f87171; 
+	border-color: rgba(239, 68, 68, 0.2); 
+}
+.btn.action:hover { 
+	background: rgba(239, 68, 68, 0.25); 
+}
+
+.btn.operator { 
+	background: rgba(59, 130, 246, 0.15); 
+	color: #60a5fa; border-color: rgba(59, 130, 246, 0.2); 
+}
+.btn.operator:hover { 
+	background: rgba(59, 130, 246, 0.25); 
+}
+
+.btn.scientific { 
+	background: rgba(168, 85, 247, 0.15); 
+	color: #c084fc; 
+	border-color: rgba(168, 85, 247, 0.2); 
+	font-size: 0.9rem; 
+}
+.btn.scientific:hover { 
+	background: rgba(168, 85, 247, 0.25); 
+}
+
+.btn.equals { 
+	background: linear-gradient(135deg, #3b82f6, #1d4ed8); 
+	color: #ffffff; 
+	border: none; 
+}
+.btn.equals:hover { 
+	background: linear-gradient(135deg, #2563eb, #1e40af); 
+}
+
+.zero { grid-column: span 1; }
+
+/* ==========================================================================
+   History Panel & Custom Scrollbars
+   ========================================================================== */
+.history-panel {
+    width: 320px; 
+    height: 535px;
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Bahar jane walay content ko rokne ke liye */
+    flex-shrink: 0;
+}
+
+/* Visibility State */
+.history-panel.hidden {
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    border: none;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+.history-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.clear-hist-btn, .close-hist-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f87171;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+.clear-hist-btn:hover, .close-hist-btn:hover { 
+	background: rgba(255, 255, 255, 0.15); 
+}
+.close-hist-btn { 
+	color: #cbd5e1; 
+}
+
+/* Custom Scrollbar for Dark Theme */
+.history-list::-webkit-scrollbar {
+    width: 6px; 
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.3); 
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15); 
+    border-radius: 10px;
+}
+/* History List Container with proper Scrolling */
+.history-list {
+    flex-grow: 1;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+/* Scrollbar Theming */
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3); 
+}
+.history-item {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    word-break: break-word;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    flex-shrink: 0;
+}
+ 
+.btn:active {
+    transform: scale(0.95);
+}
+
+.history-item {
+    cursor: pointer;
+    transition: background 0.2s, 
+    transform 0.1s;
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+.no-history {
+    color: #64748b;
+    text-align: center;
+    margin-top: 100px;
+    font-size: 0.9rem;
+}
